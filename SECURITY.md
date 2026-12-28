@@ -17,7 +17,8 @@ Worth reporting:
 - A weakness in the build or release workflow.
 - Any credential committed by mistake.
 
-A wrong place name is a data issue. Report it to the data repository.
+A wrong place name is a data issue. Report it to the
+[data repository](https://github.com/TanzaniaDevKit/tanzania-geo-data/issues/new/choose).
 
 ## Using it safely
 

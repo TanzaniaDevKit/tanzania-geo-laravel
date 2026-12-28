@@ -3,6 +3,11 @@
     "description": "Laravel integration for tanzania-geo: Tanzania's regions, districts and wards through a facade, the service container and validation rules. No database.",
     "type": "library",
     "license": "proprietary",
+    "homepage": "https://github.com/TanzaniaDevKit/tanzania-geo-laravel",
+    "support": {
+        "issues": "https://github.com/TanzaniaDevKit/tanzania-geo-laravel/issues",
+        "source": "https://github.com/TanzaniaDevKit/tanzania-geo-laravel"
+    },
     "authors": [
         {
             "name": "Fikiri SM"
