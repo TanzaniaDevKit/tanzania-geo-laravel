@@ -1,0 +1,32 @@
+name: Bug report
+description: The facade, service, validation rule or cache does something wrong, or the package fails to install
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A wrong, missing or misplaced place name is a data problem. Please report it to the tanzania-geo-data repository instead.
+        If `TanzaniaGeo::…` gives the same wrong answer without Laravel, please report it to the tanzania-geo-php repository.
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that shows the problem
+      render: php
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: The "Tanzania Geo" section of `php artisan about`
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Laravel version, PHP version and cache store
+      placeholder: Laravel 13.4, PHP 8.4, redis

@@ -1,0 +1,114 @@
+name: CI
+
+# The tanzania-geo PHP package is installed from a Composer path repository at
+# ../tanzania-geo-php until it is released on Packagist, so every job checks
+# both repositories out side by side. Once it is released, remove the second
+# checkout, the "repositories" entry in composer.json and the working-directory
+# settings.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: tanzania-geo-laravel
+
+jobs:
+  test:
+    name: Tests (Laravel ${{ matrix.laravel }}, PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { laravel: "12", testbench: "^10.0", php: "8.2" }
+          - { laravel: "12", testbench: "^10.0", php: "8.3" }
+          - { laravel: "12", testbench: "^10.0", php: "8.4" }
+          - { laravel: "12", testbench: "^10.0", php: "8.5" }
+          - { laravel: "13", testbench: "^11.0", php: "8.3" }
+          - { laravel: "13", testbench: "^11.0", php: "8.4" }
+          - { laravel: "13", testbench: "^11.0", php: "8.5" }
+          - { laravel: "13", testbench: "^11.0", php: "8.6" }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tanzania-geo-laravel
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/tanzania-geo-php
+          path: tanzania-geo-php
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - name: Install with Laravel ${{ matrix.laravel }}
+        run: composer update --with "orchestra/testbench:${{ matrix.testbench }}" --no-interaction --no-progress --prefer-dist
+      - name: Contract fixtures match their checksum and the installed PHP package
+        run: composer fixtures:check
+      - name: Unit, integration and contract tests
+        run: composer test
+
+  lowest:
+    name: Tests (lowest dependencies, PHP 8.2)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tanzania-geo-laravel
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/tanzania-geo-php
+          path: tanzania-geo-php
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          coverage: none
+          tools: composer:v2
+      - name: Install the lowest versions the constraints allow
+        run: composer update --prefer-lowest --prefer-stable --no-interaction --no-progress --prefer-dist
+      - name: Unit, integration and contract tests
+        run: composer test
+
+  quality:
+    name: Style, static analysis and package (Laravel ${{ matrix.laravel }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        laravel: ["12", "13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tanzania-geo-laravel
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/tanzania-geo-php
+          path: tanzania-geo-php
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          coverage: none
+          tools: composer:v2
+      - name: Install
+        run: composer update --no-interaction --no-progress --prefer-dist
+      - name: Code style
+        if: matrix.laravel == '13'
+        run: composer lint
+      - name: Static analysis (PHPStan with Larastan, maximum level)
+        if: matrix.laravel == '13'
+        run: composer analyse
+      - name: Install the distribution into a new Laravel ${{ matrix.laravel }} application and use it
+        run: php scripts/check-package.php ${{ matrix.laravel }}
+      - name: Audit dependencies
+        if: matrix.laravel == '13'
+        run: composer audit

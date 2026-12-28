@@ -1,0 +1,19 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: max
+    paths:
+        - src
+        - config
+        - lang
+        - tests
+        - scripts
+    tmpDir: .phpstan.cache
+    # This package's config file is published into an application's config
+    # directory, so env() is allowed in it as it is there.
+    configDirectories:
+        - config
+    # The tests check at run time what the PHPDoc types promise; do not let the
+    # analyser assume those promises and call the checks redundant.
+    treatPhpDocTypesAsCertain: false

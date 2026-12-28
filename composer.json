@@ -1,0 +1,96 @@
+{
+    "name": "tanzaniadevkit/laravel-geo",
+    "description": "Laravel integration for tanzania-geo: Tanzania's regions, districts and wards through a facade, the service container and validation rules. No database.",
+    "type": "library",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Fikiri SM"
+        }
+    ],
+    "keywords": [
+        "laravel",
+        "tanzania",
+        "regions",
+        "districts",
+        "wards",
+        "locations",
+        "geography",
+        "validation"
+    ],
+    "require": {
+        "php": ">=8.2",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "tanzaniadevkit/tanzania-geo": "^0.1.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.75",
+        "larastan/larastan": "^3.16",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.0 || ^13.0"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../tanzania-geo-php",
+            "options": {
+                "versions": {
+                    "tanzaniadevkit/tanzania-geo": "0.1.0"
+                }
+            }
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "TanzaniaDevKit\\LaravelGeo\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "TanzaniaDevKit\\LaravelGeo\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "fixtures:sync": "@php scripts/sync-fixtures.php",
+        "fixtures:check": "@php scripts/sync-fixtures.php --verify",
+        "lint": "php-cs-fixer check --diff",
+        "format": "php-cs-fixer fix",
+        "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+        "test": "phpunit",
+        "test:package": "@php scripts/check-package.php",
+        "release:check": "@php scripts/check-release.php",
+        "check": [
+            "@fixtures:check",
+            "@lint",
+            "@analyse",
+            "@test",
+            "@test:package"
+        ]
+    },
+    "scripts-descriptions": {
+        "fixtures:sync": "Copy the shared contract fixtures from ../tanzania-geo-data into data/",
+        "fixtures:check": "Verify the vendored fixtures match their checksum and the installed PHP SDK",
+        "lint": "Check code style",
+        "format": "Fix code style",
+        "analyse": "Static analysis (PHPStan with Larastan, maximum level)",
+        "test": "Unit, integration and shared contract tests",
+        "test:package": "Check the distribution, then install it into a new Laravel application from a path repository",
+        "release:check": "Refuse a release that is not ready: composer release:check v<version>",
+        "check": "Everything CI runs"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "TanzaniaDevKit\\LaravelGeo\\GeoServiceProvider"
+            ],
+            "aliases": {
+                "Geo": "TanzaniaDevKit\\LaravelGeo\\Facades\\Geo"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
