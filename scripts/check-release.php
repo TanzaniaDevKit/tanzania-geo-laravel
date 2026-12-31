@@ -41,14 +41,14 @@ if (preg_match('/^## \[' . preg_quote($version, '/') . '\] - (.*)$/m', $changelo
 } elseif (preg_match('/^\d{4}-\d{2}-\d{2}$/', trim($heading[1])) !== 1) {
     $problems[] = "the CHANGELOG.md section for {$version} has no release date (it says \"" . trim($heading[1]) . '")';
 }
-if (!is_string($license) || $license === '' || strtolower($license) === 'proprietary') {
-    $problems[] = 'composer.json has no open-source license: the data license must be resolved first (see LICENSING.md in the data repository)';
+if ($license !== 'MIT') {
+    $problems[] = 'composer.json does not declare the MIT license';
 }
 if (!is_file(ROOT . '/LICENSE')) {
     $problems[] = 'there is no LICENSE file';
 }
 if (($composer['repositories'] ?? []) !== []) {
-    $problems[] = 'composer.json still lists a local path repository: tanzaniadevkit/tanzania-geo must be released on Packagist first, and the "repositories" entry removed';
+    $problems[] = 'composer.json still lists a local path repository: tanzaniadevkit/tanzania-geo must be released on Packagist first, which needs the license of the dataset it embeds to be resolved (see LICENSING.md in the data repository), and the "repositories" entry removed';
 }
 if (str_contains($readme, 'not published to Packagist')) {
     $problems[] = 'README.md still carries the "not published" status notice';

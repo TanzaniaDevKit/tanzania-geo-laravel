@@ -2,7 +2,7 @@
     "name": "tanzaniadevkit/laravel-geo",
     "description": "Laravel integration for tanzania-geo: Tanzania's regions, districts and wards through a facade, the service container and validation rules. No database.",
     "type": "library",
-    "license": "proprietary",
+    "license": "MIT",
     "homepage": "https://github.com/TanzaniaDevKit/tanzania-geo-laravel",
     "support": {
         "issues": "https://github.com/TanzaniaDevKit/tanzania-geo-laravel/issues",

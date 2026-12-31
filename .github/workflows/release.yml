@@ -31,7 +31,7 @@ jobs:
           tools: composer:v2
       - name: Install
         run: composer update --no-interaction --no-progress --prefer-dist
-      - name: Release is ready (license resolved, PHP package released, tag matches the version, changelog dated)
+      - name: Release is ready (PHP package released, tag matches the version, changelog dated)
         run: composer release:check "$GITHUB_REF_NAME"
       - name: All checks
         run: composer check

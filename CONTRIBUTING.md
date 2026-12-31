@@ -109,11 +109,10 @@ Packagist has no upload step. Once a repository is registered on
 packagist.org, **every Git tag pushed to it is published immediately**. So the
 safeguards come before the tag:
 
-1. The data license is resolved in the data repository.
+1. The status of the dataset is settled in the data repository. This package
+   holds no data, but the PHP package it requires embeds the dataset.
 2. `tanzaniadevkit/tanzania-geo` is released on Packagist.
-3. In `composer.json`, remove the `repositories` entry, replace
-   `"license": "proprietary"` with the chosen license, and add the `LICENSE`
-   file.
+3. In `composer.json`, remove the `repositories` entry.
 4. Set the version in `GeoServiceProvider::VERSION`, date its section in
    `CHANGELOG.md`, and remove the "not published" notice from `README.md`.
 5. `composer check`, then `composer release:check v<version>`. It must print

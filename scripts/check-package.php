@@ -23,6 +23,7 @@ const SDK = 'tanzaniadevkit/tanzania-geo';
 /** The whole distribution. Anything else in the archive is a mistake. */
 const EXPECTED_FILES = [
     'CHANGELOG.md',
+    'LICENSE',
     'README.md',
     'composer.json',
     'config/tanzania-geo.php',

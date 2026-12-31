@@ -468,16 +468,19 @@ where each kind of change belongs.
 
 Nothing is published automatically, and nothing has been published yet.
 Packagist reads releases from Git tags of a public repository, and this package
-is not registered there. The first release needs the data and software licenses
-to be assigned and the PHP package to be released first;
+is not registered there. The first release needs the PHP package, which embeds the
+dataset, to be released first;
 `composer release:check` refuses until then. See
 [CONTRIBUTING.md](CONTRIBUTING.md#releasing).
 
 ## License
 
-Not yet granted. TanzaniaGeo is a free, community-driven project; a software
-license (MIT is proposed) and the terms for the data are still to be assigned.
-Their status is recorded in [`LICENSING.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/LICENSING.md) in
-the `tanzania-geo-data` repository. Until then `composer.json` carries Composer's
-`proprietary` marker, which only means "no license assigned yet" and keeps the
-release check closed.
+The software in this repository is released under the [MIT License](LICENSE).
+Copyright (c) 2026 Fikiri SM.
+
+This package contains no geographical data. The PHP package it requires embeds
+the TanzaniaGeo dataset, and **the MIT License does not cover the geographical
+dataset**. No license has been assigned to the dataset: see
+[DATA-NOTICE.md](https://github.com/TanzaniaDevKit/tanzania-geo-php/blob/main/DATA-NOTICE.md) in the
+`tanzania-geo-php` repository, and [`LICENSING.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/LICENSING.md) in
+the `tanzania-geo-data` repository for what is still to be settled.
